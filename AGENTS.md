@@ -15,7 +15,7 @@ A static B2B brand showcase website for **Yangjiang Eversun Housewares Co., Ltd.
 
 | Path | Purpose |
 |------|---------|
-| `index.html` | Single-page brand site (~42KB). All CSS/JS inline. Editorial hero, 8 collections with catalog links and accessible dialogs, About (3-image hover/button slider), OEM/ODM process, Quality and compliance, 4-photo Canton Fair gallery, and email-draft inquiry form. |
+| `index.html` | Single-page brand site. All CSS/JS inline. Manufacturer and private label hero, 8 product categories, OEM/ODM, About (building and 3 interior photos), quality and compliance, trade shows, buyer FAQs, and an email-draft inquiry form. |
 | `Eversun_Catalog_2026.html` | Full product e-catalog (~742KB). 139 pages, 2611 entries, 17 collections. Responsive sidebar, code/collection search, image preview, product inquiry links and URL-based page navigation. Uses `images/p003_00.jpg`-style assets (~2600 files, compressed from original PPT export). |
 | `images/` | All site + catalog images (~42MB, ~2600 files). Site photos: `logo.png`, `office.jpg`, `showroom.jpg`, `office-2.jpg`, 8 category JPGs, `canton-fair-1.jpg` ~ `canton-fair-4.jpg`, `favicon.png` is at repo root. Catalog images follow `pXXX_XX.jpg` naming from original PPT page/slide indices. |
 | `CNAME` | GitHub Pages custom domain file (`www.yjeversun.com`). Do not delete or edit. |
@@ -31,9 +31,9 @@ A static B2B brand showcase website for **Yangjiang Eversun Housewares Co., Ltd.
 
 - Email: `tony@yjeversun.com` · Phone: `+86 152 1935 9767` (normalized from the existing catalog in the owner-authorized refresh). WhatsApp link uses `8615219359767`; account registration remains to be confirmed. No WeChat placeholder.
 - Compliance references displayed: FDA, LFGB, amfori BSCI, ISO 9001, BRCGS (no CE/RoHS). Keep testing, audit and certification language distinct; request applicable product/site documentation. See `docs/content-review.md`.
-- 8 product categories: Kitchen Gadgets, Kitchen Utensils, Tea Infuser, Food Tongs, Bakeware, Silicone Tools, BBQ Tools, Knife and Scissors
-- Hero subtitle is deliberately 3 lines on desktop (max-width 740px); it wraps naturally on smaller screens
-- The original Canton Fair gallery at `#cantonfair` retains exactly 4 photos. A separate autumn 2026 booth gallery (`#autumn-2026`) beneath the homepage banner contains 7 owner-supplied photographs, arranged as 3 overview/display views plus 4 details, with an accessible photo viewer. The October banner is labeled as a completed exhibition recap; do not restore expired visit-booking copy. Optimized gallery images are `images/canton-fair-2026-autumn-*.jpg`; `-small` files are thumbnails. Only outer white source margins were removed, with photo content preserved.
+- 8 product categories: Kitchen Utensils, Tea Infusers, Bakeware, Silicone Tools, Kitchen Gadgets, Food Tongs, BBQ Tools, Knives & Scissors. Six link directly to catalog pages. The other two (Kitchen Gadgets and Food Tongs) have no dedicated catalog section, so the cards open a category inquiry instead of sending buyers to page 1.
+- The desktop hero uses `images/kitchen-gadgets.jpg` with a three-line subtitle and two links to products and quotes. On mobile the quote button stays in the header and the form precedes the contact list. Catalog inquiries show the selected product above the form and in the draft.
+- Trade shows (`#trade-shows`) follow Quality. Keep the original 4 photos at `#cantonfair` and 7 photos at `#autumn-2026` (3 overview/display views and 4 details). The October invitation is archived in a disclosure below the gallery. Optimized gallery images are `images/canton-fair-2026-autumn-*.jpg`; `-small` files are thumbnails.
 
 ## Workflow for Changes
 
