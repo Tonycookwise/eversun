@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@TITLE@ | EVERSUN 2026–2027</title>
+<meta name="description" content="@INTRO@">
+<link rel="canonical" href="@URL@">
+<link rel="icon" href="../favicon.png">
+<meta name="theme-color" content="#1B4332">
+<meta property="og:type" content="website">
+<meta property="og:title" content="@TITLE@ | EVERSUN">
+<meta property="og:description" content="@INTRO@">
+<meta property="og:url" content="@URL@">
+<meta property="og:image" content="@IMAGE@">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">@SCHEMA@</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:92px}
+body{margin:0;color:#203c30;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #ba8b2b;outline-offset:3px}
+.wrap{width:min(1240px,calc(100% - 80px));margin:auto}
+.bar{position:sticky;top:0;background:white;z-index:3;border-bottom:1px solid #dae2d7}
+nav,footer,.links{display:flex;align-items:center;gap:28px;font-size:14px}
+nav{min-height:78px}
+nav a:first-child{margin-right:auto}
+nav img{display:block;width:148px;height:auto}
+.cta,button{border-radius:7px;border:1px solid #1b4332;padding:11px 16px;color:white;background:#1b4332;font-weight:550;font-size:14px;cursor:pointer;text-align:center;min-height:44px}
+header{padding:48px 0;background:#f4f5ef}
+small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#795618;font-weight:650}
+h1,h2,p{margin:0}
+h1{font:400 clamp(38px,5vw,65px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:14px 0}
+header p{font-size:17px;color:#485c51;max-width:680px}
+.links{margin-top:22px;flex-wrap:wrap;gap:15px 28px}
+.links a{border-bottom:1px solid #a7b6a7;padding:5px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:42px}
+article{border-radius:14px;padding:18px;display:flex;flex-direction:column;border:1px solid #dce5da;text-align:center}
+article:target{outline:2px solid #bb8a2e}
+article img{display:block;width:100%;height:205px;object-fit:contain;margin-bottom:15px}
+h2{font-size:17px;line-height:1.4;margin:5px auto 10px}
+article p{color:#526658;font-size:13px;margin-bottom:16px}
+button{font-family:inherit;width:100%;color:#1b4332;background:white;border-color:#afc1af;margin-top:auto}
+button:hover,button[aria-pressed=true]{background:#edf4e8}
+footer{border-top:1px solid #d5ddcf;justify-content:space-between;padding-block:26px;flex-wrap:wrap}
+@media(max-width:950px){.wrap{width:calc(100% - 48px)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}nav{gap:18px}}
+@media(max-width:740px){.wrap{width:calc(100% - 36px)}nav{gap:9px;min-height:65px}nav .wide{display:none}nav img{width:112px}.cta{font-size:12px;padding:11px 13px}header{padding:27px 0}header p{font-size:15px}.links{font-size:13px;gap:12px 18px;margin-top:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-block:24px}article{padding:11px 8px}article img{height:34vw}h2{font-size:14px}article p{font-size:12px}button{font-size:12px;padding-inline:4px}}
+</style>
+</head>
+<body>
+<div class="bar"><nav class="wrap" aria-label="Main navigation">
+<a href="../index.html"><img src="../images/logo.png" width="152" height="52" alt="Eversun home"></a>
+<a class="wide" href="../new-arrivals.html">New Arrivals</a>
+<a class="wide" href="../index.html#catalogs">Catalogs</a>
+<a class="cta" data-review="Request a Quote" href="../index.html#contact">Request a Quote</a>
+</nav></div>
+<main>
+<header><div class="wrap">
+<small>2026–2027 &nbsp; / &nbsp; @COUNT@ designs</small>
+<h1>@TITLE@</h1><p>@INTRO@</p>
+<div class="links"><a href="../new-arrivals.html#ranges">← All ranges</a>
+<a href="../new-arrivals.html?category=@QUERY@#selection">Filter designs</a>
+<a href="../new-collection.html?page=@PAGE@">Open flipbook ↗</a></div>
+</div></header>
+<section class="wrap grid" aria-label="Products">
+@PRODUCTS@
+</section></main>
+<footer class="wrap"><a href="../new-arrivals.html#private-label">Custom packaging &amp; buyer FAQs →</a>
+<a href="../index.html#contact" class="cta" data-review="Request a Quote">Request a Quote</a></footer>
+<script>
+@INQUIRY@
+</script>
+</body></html>

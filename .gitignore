@@ -1,3 +1,9 @@
 .DS_Store
 .workbuddy/
 *.log
+
+# New Arrivals local workspace — never publish preview or private source material
+_preview/
+_new-arrivals/private/
+_new-arrivals/release/
+_new-arrivals/__pycache__/
