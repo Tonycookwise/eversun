@@ -160,6 +160,8 @@ const Inquiry=(()=>{
   }
   function paint(){
     document.querySelectorAll('[data-review]').forEach(a=>{
+      const single=document.querySelector('[data-product-quote]');
+      if(single)a.href=entries.size?'../index.html#contact':single.href;
       a.textContent=entries.size?'Inquiry ('+entries.size+')':a.dataset.review;
     });
     document.querySelectorAll('[data-add]').forEach(b=>{

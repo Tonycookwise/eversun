@@ -4,9 +4,11 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from collections import Counter
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://www.yjeversun.com/'
@@ -17,6 +19,7 @@ class Page(HTMLParser):
         self.ids = Counter()
         self.links = []
         self.headings = 0
+        self.schema = []
         self.canonical = ''
         self.content = (ROOT/name).read_text(encoding='utf-8')
         self.feed(self.content)
@@ -26,7 +29,9 @@ class Page(HTMLParser):
         assert 'noindex' not in self.content.lower() and '_preview/' not in self.content
         assert 'images/logo.png' in self.content
         for data in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.content, re.S):
-            assert json.loads(data)['@context'] == 'https://schema.org'
+            schema = json.loads(data)
+            assert schema['@context'] == 'https://schema.org'
+            self.schema.extend(schema.get('@graph', [schema]))
 
     def handle_starttag(self, tag, attrs):
         d = dict(attrs)
@@ -41,8 +46,55 @@ class Page(HTMLParser):
         assert 'download' not in d
         self.links.extend(d[k] for k in ('src','href','action','data-catalog') if d.get(k))
 
+def check_discovery(pages, urls, rows):
+    robots = RobotFileParser()
+    robots.parse((ROOT/'robots.txt').read_text().splitlines())
+    assert BASE+'sitemap.xml' in robots.site_maps()
+    for agent in ('Googlebot','bingbot','OAI-SearchBot','PerplexityBot'):
+        assert all(robots.can_fetch(agent, url) for url in urls), agent
+    resources = (ROOT/'llms.txt').read_text(encoding='utf-8')
+    for path,page in pages.items():
+        if '/' in path:
+            assert page.canonical in resources, path
+        if path.startswith('guides/'):
+            assert path in pages['index.html'].links, path
+    with (ROOT/'_tools/tea-specs.csv').open(encoding='utf-8', newline='') as f:
+        specs = list(csv.DictReader(f))
+    items = {r['sku']:r for r in rows if r['category']=='Tea Infusers'}
+    assert sorted(items)==sorted(s['sku'] for s in specs)
+    assert len(specs)==sum(path.startswith('products/') for path in pages)
+    for s in specs:
+        code = s['sku']
+        row = items[code]
+        path = 'products/'+code.lower()+'-tea-infuser.html'
+        page = pages[path]
+        assert '../'+path in pages['collections/tea-infusers.html'].links
+        assert '<h1>'+escape(row['name'])+'</h1>' in page.content
+        assert '../index.html?pick='+code+'#contact' in page.links
+        product, breadcrumb = page.schema
+        assert product['@type']=='Product' and product['url']==page.canonical
+        assert breadcrumb['@type']=='BreadcrumbList'
+        assert product['name']==row['name'] and product['sku']==code
+        assert product['material']==s['material'] and product['weight']['value']==float(s['weight_g'])
+        assert not {'offers','aggregateRating','review'}.intersection(product)
+        values = re.findall(r'<dd>(.*?)</dd>',page.content)
+        for key in ('size_cm','pack_cm','carton_cm','accessory_cm'):
+            if s[key]:
+                assert s[key].replace('x',' × ')+' cm' in values, (code,key)
+        for key,suffix in [('weight_g',' g'),('accessory_g',' g'),('inner',' pcs'),('outer',' pcs'),('material',''),('pack','')]:
+            if s[key]:
+                assert s[key]+suffix in values, (code,key)
+        assert s['net_kg']+' / '+s['gross_kg']+' kg' in values
+        suffixes = ['','-pack'] if row['pack_image']=='yes' else ['']
+        assert product['image']==[BASE+'images/new-arrivals/'+code+suffix+'.webp' for suffix in suffixes]
+        for image in product['image']:
+            assert '../'+image[len(BASE):] in page.links
+    print(len(specs),'product detail pages verified, all sitemap URLs allowed for 4 search crawlers')
+
 def main():
-    paths = list(ROOT.glob('*.html')) + list((ROOT/'collections').glob('*.html'))
+    paths = [p for p in ROOT.glob('*.html') if p.name!='googled9b331a7ac2abfbb.html']
+    for folder in ('collections','products','guides'):
+        paths.extend((ROOT/folder).glob('*.html'))
     pages = {p.relative_to(ROOT).as_posix():Page(p.relative_to(ROOT).as_posix()) for p in paths}
     site = ET.parse(ROOT/'sitemap.xml')
     urls = [url.text for url in site.findall('.//{*}loc')]
@@ -63,6 +115,7 @@ def main():
                 images.add(path)
     with (ROOT/'_tools/products.csv').open(encoding='utf-8', newline='') as file:
         rows = list(csv.DictReader(file))
+    check_discovery(pages, urls, rows)
     ids = [k for n,p in pages.items() if n.startswith('collections/') for k in p.ids if re.fullmatch(r'ES\d{3}', k)]
     assert sorted(ids) == sorted(row['sku'] for row in rows)
     for row in rows:

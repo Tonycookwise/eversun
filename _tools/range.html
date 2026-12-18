@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>@TITLE@ | EVERSUN 2026–2027</title>
+<title>@TITLE@ for Retail &amp; Private Label | EVERSUN</title>
 <meta name="description" content="@INTRO@">
 <link rel="canonical" href="@URL@">
 <link rel="icon" href="../favicon.png">
@@ -34,12 +34,17 @@ header{padding:48px 0;background:#f4f5ef}
 small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#795618;font-weight:650}
 h1,h2,p{margin:0}
 h1{font:400 clamp(38px,5vw,65px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:14px 0}
-header p{font-size:17px;color:#485c51;max-width:680px}
+header p{font-size:17px;color:#485c51;max-width:750px}
+.buying{margin:24px 0 0;border-top:1px solid #ced9cd;padding-top:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px}
+.buying p{font-size:14px;max-width:78ch}.buying a,.spec{color:#765218;font-size:14px;font-weight:600}
+.spec{margin:auto 0 12px;display:block;padding-block:7px}.spec+button{margin-top:0}
+.formats{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.formats a{font-size:13px;border:1px solid #c6d4bf;padding:10px 14px;background:white;border-radius:7px}
+@media(max-width:740px){.formats{display:grid;grid-template-columns:1fr 1fr;gap:6px}.formats a,.spec{font-size:12px;padding:8px 4px;text-align:center}.buying{margin-top:13px;padding-top:12px}.buying p{font-size:13px}}
 .links{margin-top:22px;flex-wrap:wrap;gap:15px 28px}
 .links a{border-bottom:1px solid #a7b6a7;padding:5px 0}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:42px}
 article{border-radius:14px;padding:18px;display:flex;flex-direction:column;border:1px solid #dce5da;text-align:center}
-article:target{outline:2px solid #bb8a2e}
+article{scroll-margin-top:16px}article:target{outline:2px solid #bb8a2e}
 article img{display:block;width:100%;height:205px;object-fit:contain;margin-bottom:15px}
 h2{font-size:17px;line-height:1.4;margin:5px auto 10px}
 article p{color:#526658;font-size:13px;margin-bottom:16px}
@@ -54,6 +59,7 @@ footer{border-top:1px solid #d5ddcf;justify-content:space-between;padding-block:
 <div class="bar"><nav class="wrap" aria-label="Main navigation">
 <a href="../index.html"><img src="../images/logo.png" width="152" height="52" alt="Eversun home"></a>
 <a class="wide" href="../new-arrivals.html">New Arrivals</a>
+<a class="wide" href="../index.html#buyer-guides">Buyer Guides</a>
 <a class="wide" href="../index.html#catalogs">Catalogs</a>
 <a class="cta" data-review="Request a Quote" href="../index.html#contact">Request a Quote</a>
 </nav></div>
@@ -64,6 +70,7 @@ footer{border-top:1px solid #d5ddcf;justify-content:space-between;padding-block:
 <div class="links"><a href="../new-arrivals.html#ranges">← All ranges</a>
 <a href="../new-arrivals.html?category=@QUERY@#selection">Filter designs</a>
 <a href="../new-collection.html?page=@PAGE@">Open flipbook ↗</a></div>
+@HELP@
 </div></header>
 <section class="wrap grid" aria-label="Products">
 @PRODUCTS@
