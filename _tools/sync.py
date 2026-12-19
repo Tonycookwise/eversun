@@ -95,6 +95,7 @@ def collection(cat,group,common):
     return re.sub('@([A-Z]+)@',lambda match:vals[match[1]],read(HERE/'range.html'))
 
 def main():
+    palette='<style>\n'+read(HERE/'palette.css').strip()+'\n</style>'
     common=read(HERE/'inquiry.js')
     lookup=read(HERE/'lookup.js')
     products=[]
@@ -145,6 +146,8 @@ def main():
     pages['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>'+url+'</loc></url>\n' for url in urls)+'</urlset>\n'
     pages['llms.txt']=promo.resources(read(ROOT/'llms.txt'),rows,slug)
     for name,body in pages.items():
+        if name.endswith('.html'):
+            body=block(body,'palette',palette,html=True)
         path=ROOT/name
         path.parent.mkdir(exist_ok=True)
         if not path.exists() or body!=read(path):

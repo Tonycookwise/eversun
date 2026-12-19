@@ -12,38 +12,62 @@
 <meta property="og:url" content="https://www.yjeversun.com/new-collection.html">
 <meta property="og:image" content="https://www.yjeversun.com/images/new-collection-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<!-- BEGIN palette -->
 <style>
-:root{--forest:#1b4332;--line:#dde2d9;--gold:#826220}
+/* Shared site colors. sync.py inlines this sheet in each public page. */
+:root{
+  --white:#FFFFFF;
+  --tint:#F3F7F5;
+  --soft:#E5EFE9;
+  --line:#D6E1DB;
+  --control:#768C80;
+  --ink:#203930;
+  --muted:#53665D;
+  --forest:#1B4332;
+  --dark:#143526;
+  --sage:#426855;
+  --gold:#C9972C;
+  --brass:#79602D;
+  --focus:#96712C;
+  --shadow:rgb(20 53 38 / 8%);
+  --veil:rgb(20 45 35 / 62%);
+  accent-color:var(--forest);
+}
+::selection{background:var(--soft);color:var(--dark)}
+::placeholder{color:var(--muted);opacity:1}
+</style>
+<!-- END palette -->
+<style>
 *{box-sizing:border-box}
-body{margin:0;display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh;background:#f3f5ef;color:var(--forest);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh;background:var(--tint);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 a{color:inherit;text-decoration:none}
-button,input,select{font:inherit;color:inherit;background:white;border:1px solid #bdc9be;border-radius:7px;padding:0 12px;min-height:44px}
+button,input,select{font:inherit;color:inherit;background:var(--white);border:1px solid var(--control);border-radius:7px;padding:0 12px;min-height:44px}
 button,select{cursor:pointer}
 button:disabled{opacity:.38;cursor:default}
-button:enabled:hover,nav a:hover{background:#eff3eb}
-:focus-visible{outline:3px solid #c9972c;outline-offset:1px}
-header,footer{display:flex;gap:16px;align-items:center;background:white}
+button:enabled:hover,nav a:hover{background:var(--soft)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+header,footer{display:flex;gap:16px;align-items:center;background:var(--white)}
 header{padding:12px 4%;border-bottom:1px solid var(--line)}
 header img{display:block;width:130px;height:auto}
 header .home{margin-left:auto}
 header .home:hover{text-decoration:underline}
-#quote{background:var(--forest);color:white;border-radius:6px;font-weight:500;padding:11px 17px}
+#quote{background:var(--forest);color:var(--white);border-radius:6px;font-weight:500;padding:11px 17px}
 main{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:0}
-aside{background:white;overflow:auto;border-right:1px solid var(--line);padding:24px 18px}
+aside{background:var(--white);overflow:auto;border-right:1px solid var(--line);padding:24px 18px}
 h1{font:400 30px/1.2 Georgia,serif;margin:0 10px 20px}
-h1 small{display:block;font:600 12px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--gold);letter-spacing:.15em;margin-bottom:6px}
+h1 small{display:block;font:600 12px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--brass);letter-spacing:.15em;margin-bottom:6px}
 nav a{display:flex;align-items:center;padding:9px 10px;gap:10px;min-height:40px;border-radius:6px}
-nav a span{margin-left:auto;color:var(--gold);font-size:12px}
-nav a[aria-current]{background:var(--forest);color:white}
-nav a[aria-current] span{color:#e6cf93}
+nav a span{margin-left:auto;color:var(--muted);font-size:12px}
+nav a[aria-current]{background:var(--forest);color:var(--white)}
+nav a[aria-current] span{color:var(--white)}
 #sections{display:none}
 .reader{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0}
 #stage{overflow:auto;overscroll-behavior:contain;display:flex;container-type:size;padding:15px;position:relative}
-.sheet{width:min(100cqw,70.75cqh,849px);flex:none;margin:auto;background:white;box-shadow:0 3px 14px #1835241a;position:relative;cursor:zoom-in}
+.sheet{width:min(100cqw,70.75cqh,849px);flex:none;margin:auto;background:var(--white);box-shadow:0 3px 14px var(--shadow);position:relative;cursor:zoom-in}
 #stage.enlarged .sheet{width:max(849px,100cqw);cursor:zoom-out}
 .sheet img{display:block;width:100%;height:auto}
 #contents a{position:absolute;left:4%;width:92%;height:5.25%;border-radius:3px;cursor:pointer}
-#contents a:hover,#contents a:focus-visible{background:#1b433211}
+#contents a:hover,#contents a:focus-visible{background:var(--shadow)}
 footer{justify-content:center;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 footer label{white-space:nowrap;font-variant-numeric:tabular-nums}
 input{width:49px;text-align:center;padding:0;font-size:16px;appearance:textfield}
@@ -68,8 +92,9 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:non
 @media(max-width:355px){header img{width:90px}header{gap:5px;padding-inline:8px}footer{gap:5px}}
 
 #quote{white-space:nowrap}
-#pageTools{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;font-weight:600;padding:9px 18px;border-bottom:1px solid var(--line);background:white}
-#pageTools a{padding:6px 0;border-bottom:1px solid #becabd}
+#quote:hover{background:var(--dark)}
+#pageTools{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;font-weight:600;padding:9px 18px;border-bottom:1px solid var(--line);background:var(--white)}
+#pageTools a{padding:6px 0;border-bottom:1px solid var(--control)}
 #pageTools a[hidden]{display:none}
 .reader{grid-template-rows:auto minmax(0,1fr) auto}
 @media(max-width:600px){#pageTools{font-size:12px;padding:6px 12px}header #quote{font-size:12px;padding-inline:9px}header{gap:7px}}

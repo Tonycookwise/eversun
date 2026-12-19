@@ -1,0 +1,21 @@
+/* Shared site colors. sync.py inlines this sheet in each public page. */
+:root{
+  --white:#FFFFFF;
+  --tint:#F3F7F5;
+  --soft:#E5EFE9;
+  --line:#D6E1DB;
+  --control:#768C80;
+  --ink:#203930;
+  --muted:#53665D;
+  --forest:#1B4332;
+  --dark:#143526;
+  --sage:#426855;
+  --gold:#C9972C;
+  --brass:#79602D;
+  --focus:#96712C;
+  --shadow:rgb(20 53 38 / 8%);
+  --veil:rgb(20 45 35 / 62%);
+  accent-color:var(--forest);
+}
+::selection{background:var(--soft);color:var(--dark)}
+::placeholder{color:var(--muted);opacity:1}
